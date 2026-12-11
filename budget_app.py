@@ -39,4 +39,11 @@ class Category:
         return output
 
 def create_spend_chart(categories):
-    pass
+    spent_per_categories = []
+    for category in categories:
+        spent = 0
+        for item in category.ledger:
+            if item['amount'] < 0:
+                spent += -item['amount']
+        spent_per_categories.append(spent)
+    
